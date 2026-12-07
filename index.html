@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AZAD ZEE | The People Choice</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #030305;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.smoke {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    width: 90vw;
+    height: 90vh;
+    filter: blur(65px);
+    opacity: .55;
+    border-radius: 45%;
+    animation: drift 12s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse at 30% 30%, #00ba66aa, transparent 55%),
+                radial-gradient(ellipse at 70% 70%, #006c36, transparent 60%);
+}
+
+.green {
+    left: -40vw;
+    top: 0;
+}
+
+.purple {
+    right: -35vw;
+    bottom: -20vh;
+    background: radial-gradient(ellipse at 30% 30%, #a000ffbb, transparent 55%),
+                radial-gradient(ellipse at 70% 70%, #5100a0, transparent 60%);
+    animation-delay: -5s;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(20%, -15%) rotate(35deg) scale(1.25);
+    }
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    min-height: calc(100dvh - 42px);
+}
+
+.portrait {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    background: #0005;
+}
+
+.portrait img {
+    width: 100%;
+    height: calc(100dvh - 42px);
+    object-fit: contain;
+    display: block;
+}
+
+.content {
+    padding: clamp(15px, 3vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(40px, 6.5vw, 100px);
+    line-height: .95;
+    margin: 0;
+    letter-spacing: .04em;
+    text-shadow: 0 0 30px #a855f7;
+}
+
+h2 {
+    color: #f8d784;
+    font-size: clamp(18px, 2.2vw, 32px);
+    font-weight: 400;
+    letter-spacing: .12em;
+    margin: 0;
+}
+
+.links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+a, button {
+    font: inherit;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #ffffff40;
+    border-radius: 12px;
+    padding: 11px 8px;
+    background: #ffffff12;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 4px 10px #0005;
+    transition: transform .2s;
+}
+
+a:hover, button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.25);
+}
+
+.ig {
+    background: linear-gradient(120deg, #7434bf, #c52c77, #d56a32);
+}
+
+.yt {
+    background: #b91525;
+}
+
+.fb {
+    background: #1756aa;
+}
+
+.wa {
+    background: #087b48;
+}
+
+.review {
+    background: #303d50;
+}
+
+.song {
+    background: linear-gradient(100deg, #5b1b93, #087b48);
+}
+
+.contact {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.contact a {
+    display: inline-block;
+    padding: 4px 9px;
+}
+
+iframe {
+    width: 100%;
+    height: clamp(80px, 15vh, 145px);
+    border: 0;
+    border-radius: 12px;
+}
+
+.dev {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.dev a {
+    font-size: 10px;
+    padding: 7px;
+}
+
+.dev .demo {
+    font-size: 12px;
+}
+
+.ticker {
+    height: 42px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #08080f;
+    border-top: 1px solid #8d51bc;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    z-index: 3;
+}
+
+.ticker span {
+    white-space: nowrap;
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 19s linear infinite;
+    color: #f8d784;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+@keyframes scroll {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media(max-width: 650px) {
+
+    .layout {
+        grid-template-columns: 38% 62%;
+    }
+
+    .portrait img {
+        height: calc(100dvh - 42px);
+        object-fit: contain;
+    }
+
+    .content {
+        padding: 10px;
+        gap: 9px;
+    }
+
+    h1 {
+        font-size: clamp(24px, 7vw, 42px);
+    }
+
+    h2 {
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+    .links {
+        gap: 5px;
+    }
+
+    .links a, .links button {
+        font-size: 11px;
+        padding: 10px 3px;
+    }
+
+    .contact {
+        font-size: 10px;
+    }
+
+    .dev a {
+        font-size: 8px;
+    }
+
+    .dev .demo {
+        font-size: 9px;
+    }
+
+    iframe {
+        height: 90px;
+    }
+}
+
+@media(max-height: 650px) and (min-width: 651px) {
+
+    .content {
+        padding: 12px;
+        gap: 6px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .links a, .links button {
+        padding: 6px;
+    }
+
+    iframe {
+        height: 75px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .cloud, .ticker span {
+        animation: none;
+    }
+
+    .ticker span {
+        padding-left: 10px;
+        white-space: normal;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED SMOKE BACKGROUND -->
+
+<div class="smoke" aria-hidden="true">
+    <div class="cloud green"></div>
+    <div class="cloud purple"></div>
+</div>
+
+<main class="layout">
+
+<!-- LEFT SIDE PHOTO -->
+
+<section class="portrait">
+    <img src="photo.jpg" alt="Azad Zee Portrait">
+</section>
+
+<!-- RIGHT SIDE CONTENT -->
+
+<section class="content">
+
+<h1>AZAD ZEE</h1>
+
+<h2>The People Choice</h2>
+
+<div class="links">
+
+<a class="ig"
+href="https://www.instagram.com/_azadzee/"
+target="_blank" rel="noopener">
+Instagram
+</a>
+
+<a class="yt"
+href="https://www.youtube.com/@azadzee"
+target="_blank" rel="noopener">
+YouTube
+</a>
+
+<a class="fb"
+href="https://www.facebook.com/batlahouse110025"
+target="_blank" rel="noopener">
+Facebook
+</a>
+
+<a class="wa"
+href="https://wa.me/919457103214"
+target="_blank" rel="noopener">
+WhatsApp
+</a>
+
+<a class="review"
+href="https://g.page/r/CVw_BoHyKfpMECE/review"
+target="_blank" rel="noopener">
+★ Google Review
+</a>
+
+<button class="song" id="song" type="button">
+▶ AZAD ZEE SONG
+</button>
+
+</div>
+
+<!-- MP3 SONG -->
+
+<audio id="audio"
+src="https://files.catbox.moe/wemkyh.mp3"
+autoplay loop preload="auto">
+</audio>
+
+<!-- CONTACT DETAILS -->
+
+<div class="contact">
+
+<strong>CONTACT AZAD ZEE</strong>
+
+<a href="tel:+919457103214">
++91 9457103214
+</a>
+
+<br>
+
+Batla House Chowk, Jamia Nagar, Okhla,
+New Delhi, India
+
+<br>
+
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Batla+House+Chowk+Jamia+Nagar+Okhla+New+Delhi+India"
+target="_blank" rel="noopener">
+📍 Get Directions
+</a>
+
+</div>
+
+<!-- GOOGLE MAP -->
+
+<iframe
+title="Batla House Location"
+loading="lazy"
+src="https://maps.google.com/maps?q=Batla%20House%20Chowk%20Jamia%20Nagar%20Okhla%20New%20Delhi%20India&amp;z=15&amp;output=embed"
+allowfullscreen>
+</iframe>
+
+<!-- DEVELOPER SECTION -->
+
+<div class="dev">
+
+<a href="https://website999delhi.blogspot.com/"
+target="_blank" rel="noopener">
+WEBSITE WALE
+</a>
+
+<a class="demo"
+href="https://demohub1q.blogspot.com/"
+target="_blank" rel="noopener">
+DEMO
+</a>
+
+<a href="https://workfromhome1job.blogspot.com/"
+target="_blank" rel="noopener">
+WORK FROM HOME JOB
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+<!-- BOTTOM SCROLLING TEXT -->
+
+<div class="ticker">
+<span>
+Want a website like this? Contact Azad Zee on WhatsApp:
++91 9457103214 • Website Development from ₹999 •
+Payment After Work.
+</span>
+</div>
+
+<!-- MUSIC CONTROL -->
+
+<script>
+
+const audio = document.getElementById("audio");
+const button = document.getElementById("song");
+
+button.addEventListener("click", function() {
+
+    if (audio.paused) {
+
+        audio.play().catch(function() {
+            button.textContent = "Retry AZAD ZEE SONG";
+        });
+
+    } else {
+
+        audio.pause();
+
+    }
+
+});
+
+audio.addEventListener("play", function() {
+    button.textContent = "⏸ AZAD ZEE SONG";
+});
+
+audio.addEventListener("pause", function() {
+    button.textContent = "▶ AZAD ZEE SONG";
+});
+
+audio.play().catch(function() {});
+
+</script>
+
+</body>
+</html>
